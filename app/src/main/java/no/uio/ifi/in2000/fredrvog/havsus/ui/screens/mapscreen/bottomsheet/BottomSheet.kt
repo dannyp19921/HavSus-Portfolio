@@ -50,88 +50,87 @@ import no.uio.ifi.in2000.team32.prosjekt.ui.theme.DarkBlue
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun BottomSheet(
-    mapViewModel: MapViewModel, navController: NavController, showBottomSheet: MutableState<Boolean>
+    mapViewModel: MapViewModel,
+    navController: NavController,
+    showBottomSheet: MutableState<Boolean>
 ) {
     val alertsResource = mapViewModel.alerts.collectAsState()
-    val numberOfPages = 3
+    val alertList = (alertsResource.value as? Resource.Success)?.data?.listOfAlerts ?: emptyList()
+
+    val hasAlerts = alertList.isNotEmpty()
+    val numberOfPages = if (hasAlerts) 3 else 2
     val pagerState = rememberPagerState(initialPage = 1) { numberOfPages }
+
+
     val coroutineScope = rememberCoroutineScope()
-    val navigateToPageZero = { coroutineScope.launch {
-        pagerState.animateScrollToPage(0) }
+    val navigateToPageZero = {
+        if (hasAlerts) {
+            coroutineScope.launch { pagerState.animateScrollToPage(0) }
+        }
     }
 
     val textColor = if (isSystemInDarkTheme()) Color.Unspecified else DarkBlue
 
-
-    ModalBottomSheet(
-        modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars),  //Gjør slik at page-indicator-dots alltid ligger over doc eller hjemikon
-        onDismissRequest = { showBottomSheet.value = false }, content = {
+    if (showBottomSheet.value) {
+        ModalBottomSheet(
+            modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars),
+            onDismissRequest = { showBottomSheet.value = false },
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { navigateToPageZero() }
-
             ) {
-                // ALERT CARD
-                when (val alerts = alertsResource.value) {
-                    is Resource.Success -> {
-                        if (alerts.data.listOfAlerts.isNotEmpty()) {
-                            //AlertCard(alertList = alerts.data, navController = navController)
-                            AlertCard(alertList = alerts.data)
-                        }
+                if (hasAlerts) {
+                    val alertData = (alertsResource.value as Resource.Success).data
+                    AlertCard(alertList = alertData)
+                }
+
+                HorizontalPager(
+                    state = pagerState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(700.dp)
+                ) { page ->
+                    when {
+                        hasAlerts && page == 0 -> AlertPage(mapViewModel, textColor)
+                        page == (if (hasAlerts) 1 else 0) -> TableSheet(mapViewModel, navController, textColor)
+                        else -> GraphSheet(mapViewModel, navController, textColor)
                     }
+                }
 
-                    else -> Log.w("BottomSheet", "alertsResource does not contain data")
+                Row(
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .wrapContentHeight()
+                        .fillMaxWidth()
+                        .align(Alignment.CenterHorizontally),
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    repeat(numberOfPages) { page ->
+                        val currentPageDotColor = if (isSystemInDarkTheme()) Color.LightGray else Color.DarkGray
+                        val otherPageDotColor = if (isSystemInDarkTheme()) Color.DarkGray else Color.LightGray
+
+                        val color = if (pagerState.currentPage == page) currentPageDotColor else otherPageDotColor
+                        Box(
+                            modifier = Modifier
+                                .padding(horizontal = 4.dp)
+                                .clip(CircleShape)
+                                .background(color)
+                                .size(12.dp)
+                                .clickable {
+                                    coroutineScope.launch {
+                                        pagerState.animateScrollToPage(page)
+                                    }
+                                }
+                        )
+                    }
                 }
             }
-
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(700.dp)  // Justert høyde for å passe begge innholdstyper
-
-            ) { page ->
-
-                when (page) {
-                    0 -> AlertPage(mapViewModel, textColor)
-                    1 -> TableSheet(mapViewModel, navController, textColor)
-                    2 -> GraphSheet(mapViewModel, navController, textColor)
-                }
-            }
-
-
-            // Pager indicator dots
-            Row(
-                modifier = Modifier
-                    .navigationBarsPadding()
-                    .wrapContentHeight()
-                    .fillMaxWidth()
-                    .align(Alignment.CenterHorizontally),
-                //.padding(bottom = 8.dp),
-                horizontalArrangement = Arrangement.Center
-            ) {
-                repeat(numberOfPages) { page ->
-                    val currentPageDotColor = if (isSystemInDarkTheme()) Color.LightGray else Color.DarkGray
-                    val otherPageDotColor = if (isSystemInDarkTheme()) Color.DarkGray else Color.LightGray
-
-                    val color =
-                        if (pagerState.currentPage == page) currentPageDotColor else otherPageDotColor
-                    Box(modifier = Modifier
-                        .padding(horizontal = 4.dp)
-                        .clip(CircleShape)
-                        .background(color)
-                        .size(12.dp)
-                        .clickable {
-                            coroutineScope.launch {
-                                pagerState.animateScrollToPage(page)
-                            }
-                        }
-                    )
-                }
-            }
-        })
+        }
+    }
 }
+
 
 @Composable
 fun AlertPage(mapViewModel: MapViewModel,  textColor: Color) {
