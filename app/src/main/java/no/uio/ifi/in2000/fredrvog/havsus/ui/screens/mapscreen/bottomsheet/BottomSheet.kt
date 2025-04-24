@@ -30,6 +30,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
@@ -54,22 +55,25 @@ fun BottomSheet(
     navController: NavController,
     showBottomSheet: MutableState<Boolean>
 ) {
+    val textColor = if (isSystemInDarkTheme()) Color.Unspecified else DarkBlue
     val alertsResource = mapViewModel.alerts.collectAsState()
     val alertList = (alertsResource.value as? Resource.Success)?.data?.listOfAlerts ?: emptyList()
-
     val hasAlerts = alertList.isNotEmpty()
     val numberOfPages = if (hasAlerts) 3 else 2
-    val pagerState = rememberPagerState(initialPage = 1) { numberOfPages }
-
-
+    val pagerState = rememberPagerState(initialPage = if (hasAlerts) 1 else 0) { numberOfPages }
     val coroutineScope = rememberCoroutineScope()
+
+    // Funksjonalitet for å klikke på AlertCard og navigere til bottomsheet-page 0
     val navigateToPageZero = {
         if (hasAlerts) {
             coroutineScope.launch { pagerState.animateScrollToPage(0) }
         }
     }
 
-    val textColor = if (isSystemInDarkTheme()) Color.Unspecified else DarkBlue
+    // PagerState én gang og launche til riktig side når hasAlerts endrer seg
+    LaunchedEffect(hasAlerts) {
+        pagerState.scrollToPage(if (hasAlerts) 1 else 0)
+    }
 
     if (showBottomSheet.value) {
         ModalBottomSheet(
@@ -79,18 +83,20 @@ fun BottomSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { navigateToPageZero() }
+                    .wrapContentHeight()
             ) {
                 if (hasAlerts) {
                     val alertData = (alertsResource.value as Resource.Success).data
-                    AlertCard(alertList = alertData)
+                    Box(modifier = Modifier.clickable { navigateToPageZero() }) {
+                        AlertCard(alertList = alertData)
+                    }
                 }
 
                 HorizontalPager(
                     state = pagerState,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(700.dp)
+                        .height(600.dp)
                 ) { page ->
                     when {
                         hasAlerts && page == 0 -> AlertPage(mapViewModel, textColor)
@@ -101,17 +107,18 @@ fun BottomSheet(
 
                 Row(
                     modifier = Modifier
-                        .navigationBarsPadding()
-                        .wrapContentHeight()
                         .fillMaxWidth()
-                        .align(Alignment.CenterHorizontally),
+                        .navigationBarsPadding()
+                        .padding(top = 8.dp, bottom = 16.dp),
                     horizontalArrangement = Arrangement.Center
                 ) {
                     repeat(numberOfPages) { page ->
-                        val currentPageDotColor = if (isSystemInDarkTheme()) Color.LightGray else Color.DarkGray
-                        val otherPageDotColor = if (isSystemInDarkTheme()) Color.DarkGray else Color.LightGray
+                        val isActive = pagerState.currentPage == page
+                        val color = if (isActive)
+                            if (isSystemInDarkTheme()) Color.LightGray else Color.DarkGray
+                        else
+                            if (isSystemInDarkTheme()) Color.DarkGray else Color.LightGray
 
-                        val color = if (pagerState.currentPage == page) currentPageDotColor else otherPageDotColor
                         Box(
                             modifier = Modifier
                                 .padding(horizontal = 4.dp)
