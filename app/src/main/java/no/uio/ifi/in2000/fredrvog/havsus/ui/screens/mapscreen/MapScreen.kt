@@ -183,7 +183,6 @@ fun SearchBar(
             )
         }
 
-
         // Dropdown menu for autocomplete suggestions
         DropdownMenu(
             expanded = isDropdownExpanded.value && suggestions.value.isNotEmpty(),
