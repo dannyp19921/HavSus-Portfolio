@@ -32,6 +32,7 @@ import no.uio.ifi.in2000.team32.prosjekt.ui.theme.ProsjektTheme
 import no.uio.ifi.in2000.team32.prosjekt.userlocation.UserLocationManager
 
 
+
 class MainActivity : ComponentActivity() {
 
     private val requestMultiplePermissions =
@@ -43,7 +44,7 @@ class MainActivity : ComponentActivity() {
             val metAlertsRepository = MetAlertsRepository(metAlertsDataSource = MetAlertsDataSource())
             val oceanForecastRepository = OceanForecastRepository(oceanForecastDataSource = OceanForecastDataSource())
 
-            //Legger til hardware managers
+            //Legger til harware managers
             val networkStatusHelper = NetworkStatusHelper(this.application)
             val userLocationManager = UserLocationManager(this.application)
 
@@ -68,20 +69,13 @@ class MainActivity : ComponentActivity() {
                     ) {
                         val navController = rememberNavController()
                         NavHost(navController = navController, startDestination = "maps") {
-
                             composable(route = "maps") { MapScreen(navController, mapViewModel) }
                             composable("help") { HelpScreen(navController = navController) }
-                            composable(route = "alertScreen/{latitude}/{longitude}") { backStackEntry ->
-                                val latitude = backStackEntry.arguments?.getString("latitude")
-                                val longitude = backStackEntry.arguments?.getString("longitude")
-                                AlertScreen(latitude, longitude, navController, alertViewModel)
-                            }
                         }
                     }
                 }
             }
         }
-
 
     //Main-metode
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -40,7 +40,6 @@ fun TableSheet(
     textColor: Color
 ) {
     val weatherForecastResource = mapViewModel.weatherForecastList.collectAsState()
-    val alertsResource = mapViewModel.alerts.collectAsState()
 
     Column(
         modifier = Modifier
@@ -64,18 +63,6 @@ fun TableSheet(
             else -> Log.w("BottomSheet", "WeatherForecastResource does not contain data")
         }
 
-        // ALERT CARD
-        when (val alerts = alertsResource.value) {
-            is Resource.Success -> {
-                if (alerts.data.listOfAlerts.isNotEmpty()) {
-                    AlertCard(
-                        alertList = alerts.data, navController = navController
-                    )
-                }
-            }
-
-            else -> Log.w("BottomSheet", "alertsResource does not contain data")
-        }
 
         // VÆRMELDING-TABELL
         when (val forecastResource = weatherForecastResource.value) {

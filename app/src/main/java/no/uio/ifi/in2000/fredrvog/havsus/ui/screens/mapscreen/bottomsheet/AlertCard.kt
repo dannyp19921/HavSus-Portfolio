@@ -26,13 +26,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import no.uio.ifi.in2000.team32.prosjekt.model.metalerts.AlertList
 
 @Composable
-fun AlertCard(alertList: AlertList, navController: NavController) {
+fun AlertCard(alertList: AlertList) {
     val alert = alertList.listOfAlerts.first()
 
     val alertEvent = alert.event.lowercase()
@@ -47,7 +46,7 @@ fun AlertCard(alertList: AlertList, navController: NavController) {
     val alertTextColor = if (alertColor == "yellow") Color.Black else Color.White
 
     Card(
-        onClick = { navController.navigate("alertScreen/${alertList.lat}/${alertList.lon}") },
+        //onClick = { navController.navigate("alertScreen/${alertList.lat}/${alertList.lon}") },
         colors = CardDefaults.cardColors(containerColor = alertContainerColor),
         shape = RoundedCornerShape(size = 12.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
