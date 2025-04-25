@@ -1,5 +1,6 @@
 package no.uio.ifi.in2000.team32.prosjekt.ui.screens.mapscreen
 
+import BottomSheet
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Log
@@ -31,7 +32,7 @@ import com.mapbox.maps.plugin.annotation.generated.PointAnnotationOptions
 import no.uio.ifi.in2000.team32.prosjekt.R
 import no.uio.ifi.in2000.team32.prosjekt.model.Resource
 import no.uio.ifi.in2000.team32.prosjekt.model.swimmingspot.Spot
-import no.uio.ifi.in2000.team32.prosjekt.ui.screens.mapscreen.bottomsheet.BottomSheet
+
 import java.util.Locale
 
 

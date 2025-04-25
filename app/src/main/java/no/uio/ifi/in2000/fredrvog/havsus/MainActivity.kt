@@ -23,8 +23,6 @@ import no.uio.ifi.in2000.team32.prosjekt.data.repository.OceanForecastRepository
 import no.uio.ifi.in2000.team32.prosjekt.data.repository.SwimmingSpotRepository
 import no.uio.ifi.in2000.team32.prosjekt.domain.GetWeatherForecastUseCase
 import no.uio.ifi.in2000.team32.prosjekt.networkChecker.NetworkStatusHelper
-import no.uio.ifi.in2000.team32.prosjekt.ui.screens.alertscreen.AlertScreen
-import no.uio.ifi.in2000.team32.prosjekt.ui.screens.alertscreen.AlertViewModel
 import no.uio.ifi.in2000.team32.prosjekt.ui.screens.mapscreen.MapScreen
 import no.uio.ifi.in2000.team32.prosjekt.ui.screens.mapscreen.MapViewModel
 import no.uio.ifi.in2000.team32.prosjekt.ui.screens.helpscreen.HelpScreen
@@ -59,7 +57,7 @@ class MainActivity : ComponentActivity() {
                 swimmingSpotRepository,
                 getWeatherForecastUseCase
             )
-            val alertViewModel = AlertViewModel(metAlertsRepository)
+            //val alertViewModel = AlertViewModel(metAlertsRepository)
 
             setContent {
                 ProsjektTheme {
