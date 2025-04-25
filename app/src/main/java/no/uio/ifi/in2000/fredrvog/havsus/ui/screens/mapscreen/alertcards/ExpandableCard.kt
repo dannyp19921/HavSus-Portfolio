@@ -1,6 +1,3 @@
-package no.uio.ifi.in2000.team32.prosjekt.ui.screens.alertscreen
-
-import android.util.Log
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -14,24 +11,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,64 +31,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import no.uio.ifi.in2000.team32.prosjekt.R
-import no.uio.ifi.in2000.team32.prosjekt.model.Resource
 import no.uio.ifi.in2000.team32.prosjekt.model.metalerts.Alert
-import no.uio.ifi.in2000.team32.prosjekt.model.swimmingspot.Spot
 import no.uio.ifi.in2000.team32.prosjekt.ui.screens.mapscreen.bottomsheet.colorFromString
-
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun AlertScreen(
-    lat: String?, lon: String?, navController: NavHostController, alertViewModel: AlertViewModel
-) {
-    val alertsResource = alertViewModel.alerts.collectAsState()
-
-    if (lat != null && lon != null) {
-        alertViewModel.updateAlerts(Spot(lat, lon))
-        Log.w("AlertScreen", "lat og lon endret")
-    }
-
-    Scaffold(
-        topBar = {
-            TopAppBar(title = { Text("Farevarsler") }, navigationIcon = {
-                IconButton(onClick = { navController.navigateUp() }) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-
-                }
-            })
-        }
-    ) { innerPadding ->
-        when (val alerts = alertsResource.value) {
-            is Resource.Loading -> {
-                CircularProgressIndicator(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .wrapContentSize(Alignment.Center)
-                )
-            }
-
-            is Resource.Success -> {
-                val alertList: List<Alert> = alerts.data.listOfAlerts
-                LazyColumn(
-                    modifier = Modifier.padding(innerPadding)  // Apply the padding here
-                ) {
-                    items(alertList) { alert ->
-                        ExpandableCard(alert)
-                    }
-                }
-            }
-
-            is Resource.Error -> {
-                ErrorContent(innerPadding)
-            }
-        }
-    }
-}
 
 @Composable
 fun ErrorContent(innerPadding: PaddingValues) {

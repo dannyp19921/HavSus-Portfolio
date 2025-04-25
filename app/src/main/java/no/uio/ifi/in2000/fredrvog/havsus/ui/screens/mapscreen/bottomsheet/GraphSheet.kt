@@ -22,8 +22,6 @@ import no.uio.ifi.in2000.team32.prosjekt.ui.screens.mapscreen.MapViewModel
 fun GraphSheet(mapViewModel: MapViewModel, navController: NavController, textColor: Color) {
     // Collect the weather forecast data from the ViewModel
     val weatherForecastResource = mapViewModel.weatherForecastList.collectAsState()
-    val alertsResource = mapViewModel.alerts.collectAsState()
-
 
     Column(
         modifier = Modifier
@@ -53,22 +51,6 @@ fun GraphSheet(mapViewModel: MapViewModel, navController: NavController, textCol
             }
         }
 
-        // ALERT CARD
-        when (val alerts = alertsResource.value) {
-            is Resource.Loading -> {
-                CircularProgressIndicator()
-            }
-
-            is Resource.Success -> {
-                if (alerts.data.listOfAlerts.isNotEmpty()) {
-                    AlertCard(alertList = alerts.data, navController = navController)
-                }
-            }
-
-            is Resource.Error -> {
-                Text("Error loading alert data: ${alerts.exception.localizedMessage}")
-            }
-        }
 
         // VÆRMELDING-TABELL OG GRAFER
         when (val forecastResource = weatherForecastResource.value) {
