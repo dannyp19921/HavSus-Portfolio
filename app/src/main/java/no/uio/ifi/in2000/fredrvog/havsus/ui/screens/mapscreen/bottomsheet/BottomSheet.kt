@@ -44,8 +44,6 @@ import kotlinx.coroutines.launch
 import no.uio.ifi.in2000.team32.prosjekt.model.Resource
 import no.uio.ifi.in2000.team32.prosjekt.model.metalerts.Alert
 import no.uio.ifi.in2000.team32.prosjekt.model.metalerts.AlertList
-import no.uio.ifi.in2000.team32.prosjekt.ui.screens.alertscreen.ErrorContent
-import no.uio.ifi.in2000.team32.prosjekt.ui.screens.alertscreen.ExpandableCard
 import no.uio.ifi.in2000.team32.prosjekt.ui.screens.mapscreen.MapViewModel
 import no.uio.ifi.in2000.team32.prosjekt.ui.screens.mapscreen.bottomsheet.AlertCard
 import no.uio.ifi.in2000.team32.prosjekt.ui.screens.mapscreen.bottomsheet.GraphSheet
