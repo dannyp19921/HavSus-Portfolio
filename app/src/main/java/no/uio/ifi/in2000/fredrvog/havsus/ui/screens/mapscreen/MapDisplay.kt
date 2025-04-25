@@ -6,7 +6,6 @@ import android.graphics.BitmapFactory
 import android.util.Log
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,7 +35,7 @@ import no.uio.ifi.in2000.team32.prosjekt.model.swimmingspot.Spot
 import java.util.Locale
 
 
-@OptIn(MapboxExperimental::class, ExperimentalMaterial3Api::class)
+@OptIn(MapboxExperimental::class)
 @Composable
 fun MapDisplay(
     mapViewModel: MapViewModel,
