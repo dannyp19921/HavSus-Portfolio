@@ -1,6 +1,4 @@
 <resources>
     <string name="app_name">Havsus</string>
-    <string name="mapppbox_access_token" translatable="false">
-pk.eyJ1IjoiZnJlZHJ2b2ciLCJhIjoiY2x0cHN4YXhjMHUxdjJqbXBiZXhmYXlnZiJ9.oDBnuP75iWoP0JjM0-dKsA    </string>
-
+    <string name="mapppbox_access_token" translatable="false">pk.eyJ1IjoiZGFubnlwMTk5MjEiLCJhIjoiY21nZjV1bHl2MDVpYzJpc2JwYzBoMGZ4byJ9.euPqflRq6LXqTlVAZOk2ew</string>
 </resources>
