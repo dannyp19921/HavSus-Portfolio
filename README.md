@@ -138,7 +138,7 @@ Visualisering av de viktigste funksjonalitetene i applikasjonen ligger i [MODELL
 
 ---
 
-## 🔧 Setup Instructions (for developers using this portfolio version)
+## Setup Instructions (for developers using this portfolio version)
 
 This project uses MapBox for map functionality. To run the app:
 
@@ -147,17 +147,14 @@ This project uses MapBox for map functionality. To run the app:
 2. **Create `local.properties`** in project root:
 ```properties
 sdk.dir=/path/to/your/Android/Sdk
-MAPBOX_DOWNLOADS_TOKEN=your_secret_token_here
+MAPBOX_DOWNLOADS_TOKEN=sk.your_secret_token_here
+MAPBOX_PUBLIC_TOKEN=pk.your_public_token_here
 ```
 
-3. **Update public token** in:
-   - `app/src/main/res/values/strings.xml`
-   - `app/src/main/res/values/developer-config.xml`
-
-4. Open in Android Studio and run
+3. Open in Android Studio and run
 
 **Never commit `local.properties`!**
 
 ---
 
-**Portfolio Note:** This is a portfolio version of the original UiO IN2000 team project. MapBox API keys are stored in `local.properties` (not committed to Git) for security. See the Setup section above for instructions.
+**Portfolio Note:** This is a portfolio version of the original UiO IN2000 team project. MapBox API keys are stored in `local.properties` (not committed to Git) for security.
