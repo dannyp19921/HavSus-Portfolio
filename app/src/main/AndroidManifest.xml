@@ -23,7 +23,7 @@
 
         <meta-data
             android:name="com.mapbox.AccessToken"
-            android:value="@string/mapbox_access_token" />
+            android:value="${MAPBOX_ACCESS_TOKEN}" />
 
         <!--
         <service

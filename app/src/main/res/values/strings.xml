@@ -1,4 +1,3 @@
 <resources>
     <string name="app_name">Havsus</string>
-    <string name="mapppbox_access_token" translatable="false">pk.eyJ1IjoiZGFubnlwMTk5MjEiLCJhIjoiY21nZjV1bHl2MDVpYzJpc2JwYzBoMGZ4byJ9.euPqflRq6LXqTlVAZOk2ew</string>
 </resources>

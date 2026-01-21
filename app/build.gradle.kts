@@ -1,6 +1,7 @@
-import org.jetbrains.kotlin.konan.properties.Properties
+
 // 'Warnings' her indikerer at det finnes oppdateringer for ulike verktøy/biblioteker/rammeverk.
 // Vi velger å beholde nåværende versjoner for å sikre stabilitet i forkant av levering av prosjektet.
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -28,6 +29,16 @@ android {
             viewBinding = true
             buildConfig = true
         }
+
+        // Les MapBox token fra local.properties
+        val localProperties = Properties()
+        val localPropertiesFile = rootProject.file("local.properties")
+        if (localPropertiesFile.exists()) {
+            localProperties.load(localPropertiesFile.inputStream())
+        }
+        
+        manifestPlaceholders["MAPBOX_ACCESS_TOKEN"] = 
+            localProperties.getProperty("MAPBOX_PUBLIC_TOKEN") ?: ""
     }
 
     buildTypes {

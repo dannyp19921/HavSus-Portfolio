@@ -160,4 +160,4 @@ MAPBOX_DOWNLOADS_TOKEN=your_secret_token_here
 
 ---
 
-**Portfolio Note:** This is a portfolio version of the original UiO IN2000 team project. MapBox API keys have been replaced with placeholder instructions for security.
+**Portfolio Note:** This is a portfolio version of the original UiO IN2000 team project. MapBox API keys are stored in `local.properties` (not committed to Git) for security. See the Setup section above for instructions.
